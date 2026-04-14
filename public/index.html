@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة المشاريع والمهام</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- أيقونات Font Awesome للجمالية -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- الشريط الجانبي (Side Panel) -->
+        <aside class="sidebar">
+            <div class="user-profile">
+                <img src="images/profile.jfif" alt="صورة المستخدم" class="profile-pic">
+                <h3>أليكس جونسون</h3>
+                <p>alex.johnson@gmail.com</p>
+            </div>
+            <nav class="navigation">
+                <ul>
+                    <li class="nav-item active" data-page="dashboard">
+                        <i class="fas fa-home"></i>
+                        <span>الرئيسية</span>
+                    </li>
+                    <li class="nav-item" data-page="projects">
+                        <i class="fas fa-project-diagram"></i>
+                        <span>المشاريع</span>
+                    </li>
+                    <li class="nav-item" data-page="tasks">
+                        <i class="fas fa-tasks"></i>
+                        <span>المهام</span>
+                    </li>
+                    <li class="nav-item" data-page="settings">
+                        <i class="fas fa-cog"></i>
+                        <span>الإعدادات</span>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- المحتوى الرئيسي -->
+        <main class="main-content">
+            <header class="header">
+                <h2>لوحة التحكم</h2>
+                <!-- يمكن إضافة عناصر أخرى للرأس هنا -->
+            </header>
+
+            <!-- منطقة الرسائل (لرسائل النجاح/الفشل/التحميل) -->
+            <div id="messages-container" class="messages-container"></div>
+            <div id="loading-spinner" class="loading-spinner">
+                <div class="spinner"></div>
+                <span>جاري التحميل...</span>
+            </div>
+
+            <!-- الصفحات المختلفة -->
+            <div id="dashboard-page" class="page-content active-page">
+                <h3>مرحباً بك في لوحة تحكم المشاريع!</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-list-alt icon-blue"></i>
+                        <h4>إجمالي المشاريع</h4>
+                        <p id="total-projects-count">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-tasks icon-green"></i>
+                        <h4>إجمالي المهام</h4>
+                        <p id="total-tasks-count">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-check-circle icon-purple"></i>
+                        <h4>مهام منتهية</h4>
+                        <p id="completed-tasks-count">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-spinner icon-orange"></i>
+                        <h4>مهام قيد التقدم</h4>
+                        <p id="in-progress-tasks-count">0</p>
+                    </div>
+                </div>
+                
+                <div class="recent-activities">
+                    <h3>أحدث الأنشطة</h3>
+                    <ul id="recent-activities-list">
+                        <!-- الأنشطة ستضاف هنا بواسطة JS -->
+                    </ul>
+                </div>
+            </div>
+
+            <div id="projects-page" class="page-content">
+                <div class="content-header">
+                    <h3>إدارة المشاريع</h3>
+                    <button class="btn primary-btn" onclick="openProjectModal()">
+                        <i class="fas fa-plus"></i> إضافة مشروع جديد
+                    </button>
+                </div>
+                
+                <div id="projects-list-container" class="data-list-container">
+                    <!-- المشاريع ستعرض هنا -->
+                    <div id="no-projects-message" class="no-data-message" style="display: none;">
+                        <p>لا توجد مشاريع حتى الآن. <a href="#" onclick="openProjectModal()">ابدأ بإضافة مشروع جديد</a>.</p>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>الاسم</th>
+                                <th>الوصف</th>
+                                <th>عدد المهام</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="projects-table-body">
+                            <!-- بيانات المشاريع ستضاف هنا بواسطة JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- مودال إضافة/تعديل مشروع -->
+                <div id="project-modal" class="modal">
+                    <div class="modal-content">
+                        <span class="close-button" onclick="closeProjectModal()">&times;</span>
+                        <h3 id="project-modal-title">إضافة مشروع جديد</h3>
+                        <form id="project-form">
+                            <input type="hidden" id="project-id">
+                            <div class="form-group">
+                                <label for="project-name">اسم المشروع:</label>
+                                <input type="text" id="project-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="project-description">الوصف:</label>
+                                <textarea id="project-description" rows="4"></textarea>
+                            </div>
+                            <button type="submit" class="btn primary-btn">حفظ</button>
+                            <button type="button" class="btn secondary-btn" onclick="closeProjectModal()">إلغاء</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- مودال تأكيد الحذف -->
+                <div id="confirm-delete-modal" class="modal">
+                    <div class="modal-content small-modal">
+                        <span class="close-button" onclick="closeConfirmDeleteModal()">&times;</span>
+                        <h3>تأكيد الحذف</h3>
+                        <p>هل أنت متأكد أنك تريد حذف <strong id="delete-item-name"></strong>؟</p>
+                        <button class="btn danger-btn" id="confirm-delete-btn">حذف</button>
+                        <button class="btn secondary-btn" onclick="closeConfirmDeleteModal()">إلغاء</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tasks-page" class="page-content">
+                <div class="content-header">
+                    <h3>إدارة المهام</h3>
+                    <div class="task-controls">
+                        <select id="project-filter" onchange="loadTasks()">
+                            <option value="">اختر مشروع لعرض مهامه</option>
+                            <!-- خيارات المشاريع ستضاف هنا بواسطة JS -->
+                        </select>
+                        <select id="task-status-filter" onchange="loadTasks()">
+                            <option value="">جميع الحالات</option>
+                            <option value="pending">معلقة</option>
+                            <option value="in-progress">قيد التقدم</option>
+                            <option value="completed">منتهية</option>
+                        </select>
+                        <button class="btn primary-btn" onclick="openTaskModal()">
+                            <i class="fas fa-plus"></i> إضافة مهمة جديدة
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="tasks-list-container" class="data-list-container">
+                    <!-- المهام ستعرض هنا -->
+                    <div id="no-tasks-message" class="no-data-message" style="display: none;">
+                        <p>لا توجد مهام لهذا المشروع حتى الآن. <a href="#" onclick="openTaskModal()">ابدأ بإضافة مهمة جديدة</a>.</p>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>الاسم</th>
+                                <th>الوصف</th>
+                                <th>الحالة</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tasks-table-body">
+                            <!-- بيانات المهام ستضاف هنا بواسطة JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- مودال إضافة/تعديل مهمة -->
+                <div id="task-modal" class="modal">
+                    <div class="modal-content">
+                        <span class="close-button" onclick="closeTaskModal()">&times;</span>
+                        <h3 id="task-modal-title">إضافة مهمة جديدة</h3>
+                        <form id="task-form">
+                            <input type="hidden" id="task-id">
+                            <input type="hidden" id="task-project-id"> <!-- لتخزين project_id الحالي -->
+                            <div class="form-group">
+                                <label for="task-name">اسم المهمة:</label>
+                                <input type="text" id="task-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="task-description">الوصف:</label>
+                                <textarea id="task-description" rows="4"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="task-status">الحالة:</label>
+                                <select id="task-status">
+                                    <option value="pending">معلقة</option>
+                                    <option value="in-progress">قيد التقدم</option>
+                                    <option value="completed">منتهية</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn primary-btn">حفظ</button>
+                            <button type="button" class="btn secondary-btn" onclick="closeTaskModal()">إلغاء</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div id="settings-page" class="page-content">
+                <h3>الإعدادات</h3>
+                <p>هنا ستكون صفحة الإعدادات.</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/components.js"></script>
+</body>
+</html>
