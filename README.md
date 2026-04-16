@@ -1,89 +1,88 @@
-# نظام إدارة المشاريع والمهام
+# Project & Task Management System
 
-هذا المشروع عبارة عن نظام بسيط لإدارة المشاريع والمهام، تم بناؤه باستخدام HTML, CSS, JavaScript للواجهة الأمامية و PHP (API) مع قاعدة بيانات MySQL للواجهة الخلفية.
+This project is a simple management system for projects and tasks, built using HTML, CSS, and JavaScript for the frontend, and PHP (API) with a MySQL database for the backend.
 
-## الميزات
+## Features
 
--   **إدارة المشاريع:** إضافة، تعديل، حذف وعرض المشاريع.
--   **إدارة المهام:** إضافة، تعديل، حذف وعرض المهام المرتبطة بكل مشروع.
--   **ربط منطقي:** المهام مرتبطة بالمشاريع.
--   **فلترة المهام:** إمكانية فلترة المهام حسب المشروع والحالة.
--   **عرض عدد المهام:** يظهر عدد المهام لكل مشروع.
--   **واجهة مستخدم تفاعلية:** لوحة تحكم جذابة مستوحاة من تصميم حديث.
--   **رسائل النظام:** عرض رسائل نجاح/فشل العمليات وحالة التحميل.
--   **تأكيد الحذف:** طلب تأكيد قبل حذف أي عنصر.
--   **إحصائيات لوحة التحكم:** عرض ملخص للمشاريع والمهام.
+-   **Project Management:** Add, edit, delete, and view projects.
+-   **Task Management:** Add, edit, delete, and view tasks associated with each project.
+-   **Logical Linking:** Tasks are dynamically linked to their respective projects.
+-   **Task Filtering:** Ability to filter tasks by project and status.
+-   **Task Counter:** Displays the number of tasks assigned to each project.
+-   **Interactive UI:** A modern and attractive dashboard design.
+-   **System Messages:** Real-time feedback for success/failure operations and loading states.
+-   **Delete Confirmation:** Confirmation prompts before deleting any item to prevent accidental data loss.
+-   **Dashboard Statistics:** Summarized overview of total projects and tasks.
 
-## التقنيات المستخدمة
+## Technologies Used
 
--   **الواجهة الأمامية (Frontend):**
+-   **Frontend:**
     -   HTML5
-    -   CSS3 (بتصميم مستوحى من الصورة المقدمة)
+    -   CSS3 (Modern UI design)
     -   JavaScript (Vanilla JS)
-    -   Font Awesome (للأيقونات)
--   **الواجهة الخلفية (Backend):**
-    -   PHP (للـ APIs بنمط RESTful)
--   **قاعدة البيانات:**
+    -   Font Awesome (For icons)
+-   **Backend:**
+    -   PHP (RESTful API pattern)
+-   **Database:**
     -   MySQL
 
-## متطلبات التشغيل
+## System Requirements
 
-لضمان تشغيل المشروع بشكل صحيح، تحتاج إلى بيئة خادم ويب تدعم PHP و MySQL. أمثلة على هذه البيئات: XAMPP, WAMP, MAMP, أو Docker.
+To ensure the project runs correctly, you need a web server environment that supports PHP and MySQL (e.g., XAMPP, WAMP, MAMP, or Docker).
 
-1.  **خادم ويب (Apache/Nginx):** يدعم PHP.
-2.  **PHP:** إصدار 7.4 أو أعلى (يفضل 8.x).
-3.  **MySQL:** أو MariaDB.
+1.  **Web Server (Apache/Nginx):** With PHP support.
+2.  **PHP:** Version 7.4 or higher (8.x recommended).
+3.  **MySQL:** Or MariaDB.
 
-## خطوات التشغيل
+## Installation & Setup
 
-اتبع الخطوات التالية لتشغيل المشروع على جهازك المحلي:
+Follow these steps to run the project on your local machine:
 
-### 1. إعداد قاعدة البيانات
+### 1. Database Setup
 
-أ.  **إنشاء قاعدة بيانات:**
-    افتح `phpMyAdmin` أو أي أداة لإدارة MySQL (مثل MySQL Workbench, DBeaver) وقم بإنشاء قاعدة بيانات جديدة باسم `project_management_db`.
+A.  **Create Database:**
+    Open phpMyAdmin or any MySQL management tool (like MySQL Workbench, DBeaver) and create a new database named `project_management_db`.
 
-ب.  **إنشاء الجداول وإدخال البيانات الأولية:**
-    نفذ الكود SQL الموجود في بداية شرح المشروع (`CREATE DATABASE ...` و `CREATE TABLE ...` و `INSERT INTO ...`) في قاعدة البيانات التي أنشأتها للتو.
+B.  **Import SQL Schema:**
+    The database setup file is located within the project directory at `public/database/`. Import the `.sql` file found in that folder into the database you just created to set up the tables and initial data.
 
-ج.  **تحديث بيانات الاتصال:**
-    تأكد من تحديث ملف `config/database.php` ببيانات الاتصال الصحيحة بقاعدة البيانات الخاصة بك (اسم المستخدم، كلمة المرور، اسم قاعدة البيانات).
-    `define('DB_USER', 'root');`
-    `define('DB_PASS', '');`
+C.  **Update Connection Settings:**
+    Ensure that the `config/database.php` file is updated with your correct database credentials (username, password, database name).
+    Example:
+    define('DB_USER', 'root');
+    define('DB_PASS', '');
 
-### 2. إعداد ملفات المشروع
+### 2. Project Files Setup
 
-أ.  **وضع ملفات المشروع:**
-    -   إذا كنت تستخدم XAMPP/WAMP/MAMP، ضع مجلد `project_management` (الذي يحتوي على `public`, `api`, `config`, etc.) داخل مجلد `htdocs` (لـ XAMPP) أو `www` (لـ WAMP).
-    -   مثال: `C:\xampp\htdocs\project_management\`
+A.  **Deploy Files:**
+    -   If using XAMPP/WAMP/MAMP, place the `project_management` folder (containing `public`, `api`, `config`, etc.) inside the `htdocs` (for XAMPP) or `www` (for WAMP) directory.
+    -   Example: `C:\xampp\htdocs\project_management\`
 
-ب.  **الوصول إلى الواجهة الأمامية:**
-    افتح متصفحك وانتقل إلى المسار:
+B.  **Access the Frontend:**
+    Open your browser and navigate to:
     `http://localhost/project_management/public/`
 
-    **ملاحظة هامة:** إذا قمت بتغيير اسم المجلد أو مساره، ستحتاج إلى تحديث متغير `API_BASE_URL` في ملف `public/js/main.js` ليتناسب مع المسار الصحيح للـ APIs.
-    على سبيل المثال، إذا كان المسار: `http://localhost/my_projects/project_management/api/`، فقم بتعديله كالتالي:
+    **Important Note:** If you change the folder name or path, you must update the `API_BASE_URL` variable in `public/js/main.js` to match the correct API path.
+    Example:
     `const API_BASE_URL = window.location.protocol + "//" + window.location.hostname + "/my_projects/project_management/api/";`
 
-## التنقل في التطبيق
+## Application Navigation
 
--   **الشريط الجانبي (Sidebar):** استخدم الروابط في الشريط الجانبي (الرئيسية، المشاريع، المهام، الإعدادات) للتنقل بين صفحات التطبيق.
--   **صفحة المشاريع:**
-    -   يمكنك إضافة مشروع جديد بالنقر على زر "إضافة مشروع جديد".
-    -   يمكنك تعديل أو حذف المشاريع الموجودة من خلال الأزرار في جدول المشاريع.
--   **صفحة المهام:**
-    -   اختر مشروعًا من قائمة "اختر مشروع لعرض مهامه" لعرض المهام الخاصة به.
-    -   يمكنك فلترة المهام حسب الحالة (معلقة، قيد التقدم، منتهية).
-    -   يمكنك إضافة مهمة جديدة (للمشروع المحدد حاليًا)، تعديل، أو حذف المهام.
-
----
-
-## ملاحظات إضافية
-
--   الكود مكتوب بلغة عربية (واجهة المستخدم، التعليقات).
--   تم التركيز على البساطة والوضوح في الكود.
--   **لا يوجد نظام مصادقة/تسجيل دخول**، النظام مصمم للاختبار والتقييم الأساسي.
--   لتحسين الأمان في بيئة الإنتاج، يجب استخدام Prepared Statements لجميع استعلامات SQL، وتطبيق التحقق من الصحة (Validation) لكل المدخلات، وتضمين آليات حماية من هجمات XSS/CSRF.
--   يمكن تطوير التصميم بشكل أكبر باستخدام إطار عمل CSS (مثل Bootstrap أو Tailwind CSS) أو مكتبة UI.
+-   **Sidebar:** Use the sidebar links (Dashboard, Projects, Tasks, Settings) to navigate between pages.
+-   **Projects Page:**
+    -   Add a new project by clicking "Add New Project".
+    -   Edit or delete existing projects via the actions column in the table.
+-   **Tasks Page:**
+    -   Select a project from the "Select project to view tasks" dropdown.
+    -   Filter tasks by status (Pending, In Progress, Completed).
+    -   Manage tasks (Add, Edit, Delete) for the currently selected project.
 
 ---
+
+## Additional Notes
+
+-   The UI and code comments are written in Arabic.
+-   The project focuses on code simplicity and clarity for educational purposes.
+-   **No Authentication System:** This system is designed for basic testing and evaluation and does not include a login/sign-up mechanism.
+-   **Security:** For production environments, it is essential to use Prepared Statements for all SQL queries, implement input validation, and include protection mechanisms against XSS/CSRF attacks.
+-   The design can be further enhanced using CSS frameworks like Bootstrap or Tailwind CSS.
